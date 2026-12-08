@@ -159,6 +159,7 @@ export const processMessages = async () => {
     async ({ event, data }) => {
       switch (event) {
         case "response.output_text.delta":
+          
         case "response.output_text.annotation.added": {
           const { delta, item_id, annotation } = data;
 
@@ -395,6 +396,7 @@ export const processMessages = async () => {
           }
           break;
         }
+
         // Streaming MCP tool call arguments
         case "response.mcp_call_arguments.delta": {
           // Append delta to MCP arguments
@@ -417,6 +419,7 @@ export const processMessages = async () => {
           }
           break;
         }
+
         case "response.mcp_call_arguments.done": {
           // Final MCP arguments string received
           const { item_id, arguments: finalArgs } = data;
